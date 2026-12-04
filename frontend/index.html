@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Demo Semgrep</title>
+</head>
+<body>
+  <h1>Escribir Items</h1>
+  <form id="f">
+    <input id="t" placeholder="Escribe algo..." required />
+    <button>Guardar</button>
+  </form>
+  <ul id="l"></ul>
+  <script>
+    const load = async () => {
+      const items = await (await fetch("/api/items")).json();
+      l.innerHTML = items.map(i => `<li>${i.txt}</li>`).join("");
+    };
+    f.onsubmit = async (e) => {
+      e.preventDefault();
+      await fetch("/api/items", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ txt: t.value }) });
+      t.value = "";
+      load();
+    };
+    load();
+  </script>
+</body>
+</html>
