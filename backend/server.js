@@ -25,6 +25,7 @@ initSqlJs().then((SQL) => {
     save();
     res.json({ txt });
   });
-
+  app.post("/api/calc", (req, res) => { res.json({ result: eval(req.body.expr) }); });
+  
   app.listen(3000, () => console.log("http://localhost:3000"));
 });
