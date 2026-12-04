@@ -18,13 +18,13 @@ initSqlJs().then((SQL) => {
     const r = db.exec("SELECT id, txt FROM items ORDER BY id DESC");
     res.json(r[0] ? r[0].values.map(([id, txt]) => ({ id, txt })) : []);
   });
-
   app.post("/api/items", (req, res) => {
     const { txt } = req.body;
     db.run("INSERT INTO items (txt) VALUES (?)", [txt]);
     save();
     res.json({ txt });
   });
-
   app.listen(3000, () => console.log("http://localhost:3000"));
 });
+
+
